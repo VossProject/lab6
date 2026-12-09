@@ -1,0 +1,37 @@
+<%- include("partials/header.ejs") %>
+
+ <h1>Adding a new Quote</h1>
+
+ <% if (typeof message != "undefined"){ %>
+   <h3><%=message%></h3>
+ <% } %>
+
+  <form method="POST" action="/quote/new">
+     Quote:<br>
+     <textarea name="quote" rows="3" cols="50" maxlength="200" required></textarea>
+     <br>
+     Author:
+     <select name="authorId">
+      <% for (author of authors) { %>
+       <option value="<%=author.authorId%>">
+         <%=author.firstName%> <%=author.lastName%>
+       </option>
+      <% } %>
+     </select>
+     <br>
+     Category:
+     <select name="category">
+      <% for (row of categories) { %>
+       <option value="<%=row.category%>">
+         <%=row.category%>
+       </option>
+      <% } %>
+     </select>
+     <br>
+     Likes:
+     <input type="number" name="likes" value="0" min="0">
+     <br>
+     <button>Add Quote</button>
+  </form>
+
+<%- include("partials/footer.ejs") %>
